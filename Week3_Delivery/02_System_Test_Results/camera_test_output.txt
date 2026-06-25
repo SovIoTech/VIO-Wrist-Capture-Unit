@@ -1,0 +1,176 @@
+Available cameras
+-----------------
+0 : ov9281 [1280x800 10-bit MONO] (/base/soc/i2c0mux/i2c@1/ov9281@60)
+    Modes: 'R8' : 640x400 [309.79 fps - (0, 0)/1280x800 crop]
+                  1280x720 [171.79 fps - (0, 0)/1280x720 crop]
+                  1280x800 [143.66 fps - (0, 0)/1280x800 crop]
+           'R10_CSI2P' : 640x400 [247.83 fps - (0, 0)/1280x800 crop]
+                         1280x720 [137.42 fps - (0, 0)/1280x720 crop]
+                         1280x800 [114.93 fps - (0, 0)/1280x800 crop]
+
+
+=== rpicam-hello --timeout 0 (6s window) ===
+[0:01:33.704727781] [1709]  INFO Camera camera_manager.cpp:340 libcamera v0.7.1+rpt20260609
+[0:01:33.745740462] [1712]  INFO RPI pipeline_base.cpp:1133 Using configuration file '/usr/share/libcamera/pipeline/rpi/vc4/rpi_apps.yaml'
+[0:01:33.827438330] [1712]  INFO IPAProxy ipa_proxy.cpp:184 Using tuning file /usr/share/libcamera/ipa/rpi/vc4/ov9281_mono.json
+[0:01:33.831113257] [1712]  INFO Camera camera_manager.cpp:223 Adding camera '/base/soc/i2c0mux/i2c@1/ov9281@60' for pipeline handler rpi/vc4
+[0:01:33.831199193] [1712]  INFO RPI vc4.cpp:445 Registered camera /base/soc/i2c0mux/i2c@1/ov9281@60 to Unicam device /dev/media3 and ISP device /dev/media0
+Made X/EGL preview window
+Made DRM preview window
+Preview window unavailable
+Mode selection for 640:400:12:P
+    R8,640x400/0 - Score: 2000
+    R8,1280x720/0 - Score: 2306.67
+    R8,1280x800/0 - Score: 2260
+    R10_CSI2P,640x400/0 - Score: 1000
+    R10_CSI2P,1280x720/0 - Score: 1306.67
+    R10_CSI2P,1280x800/0 - Score: 1260
+Stream configuration adjusted
+[0:01:34.503261130] [1709]  INFO Camera camera.cpp:1216 configuring streams: (0) 640x400-YUV420/sYCC (1) 640x400-R10_CSI2P/RAW
+[0:01:34.504062052] [1712]  INFO RPI vc4.cpp:620 Sensor: /base/soc/i2c0mux/i2c@1/ov9281@60 - Selected sensor format: 640x400-Y10_1X10/RAW - Selected unicam format: 640x400-Y10P/RAW/Linear/Rec601/Full
+[0:01:34.512735277] [1715]  WARN IPARPI ipa_base.cpp:1302 Could not set SHARPNESS - no sharpen algorithm
+#7 (0.00 fps) exp 33086.00 ag 3.50 dg 1.01
+#8 (30.00 fps) exp 33086.00 ag 3.50 dg 1.01
+#9 (30.00 fps) exp 33086.00 ag 4.12 dg 1.01
+#10 (30.00 fps) exp 33086.00 ag 4.06 dg 1.00
+#11 (30.00 fps) exp 33086.00 ag 4.06 dg 1.00
+#12 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#13 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#14 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#15 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#16 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#17 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#18 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#19 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#20 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#21 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#22 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#23 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#24 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#25 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#26 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#27 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#28 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#29 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#30 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#31 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#32 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#33 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#34 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#35 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#36 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#37 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#38 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#39 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#40 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#41 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#42 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#43 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#44 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#45 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#46 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#47 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#48 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#49 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#50 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#51 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#52 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#53 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#54 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#55 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#56 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#57 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#58 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#59 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#60 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#61 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#62 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#63 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#64 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#65 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#66 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#67 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#68 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#69 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#70 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#71 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#72 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#73 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#74 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#75 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#76 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#77 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#78 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#79 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#80 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#81 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#82 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#83 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#84 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#85 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#86 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#87 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#88 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#89 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#90 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#91 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#92 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#93 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#94 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#95 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#96 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#97 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#98 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#99 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#100 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#101 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#102 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#103 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#104 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#105 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#106 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#107 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#108 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#109 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#110 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#111 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#112 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#113 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#114 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#115 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#116 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#117 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#118 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#119 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#120 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#121 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#122 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#123 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#124 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#125 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#126 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#127 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#128 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#129 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#130 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#131 (29.99 fps) exp 33086.00 ag 4.00 dg 1.01
+#132 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#133 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#134 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#135 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#136 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#137 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#138 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#139 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#140 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#141 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#142 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#143 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#144 (30.00 fps) exp 33086.00 ag 4.00 dg 1.01
+#145 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#146 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#147 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#148 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#149 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+#150 (30.00 fps) exp 33086.00 ag 3.94 dg 1.01
+exit=143

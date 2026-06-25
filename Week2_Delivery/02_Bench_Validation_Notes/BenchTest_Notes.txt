@@ -1,0 +1,169 @@
+VIO Wrist Unit, Week 2 Bench Validation Notes
+Ref: AMD-VIO-2026-12
+Date: 2026-06-15
+
+Hardware
+
+Pi Zero 2 W Rev 1.0, kernel 6.12.75+rpt-rpi-v8 (Pi OS Bookworm)
+Arducam OV9281 (UC-788 Rev.B) with M12 wide-FOV lens
+BMI160 IMU on the same rigid plate, axes aligned
+500 mAh LiPo (JNX 503030, 3.7 V nominal)
+IP5306 USB-C charge and 5 V boost module
+
+Camera bringup
+
+OV9281 enumerates as 1280x800 10-bit MONO via libcamera 0.7.0.
+Six sensor modes available, R8 (8-bit) and R10_CSI2P (10-bit
+packed), three resolutions each. Maximum 309 fps at 640x400 R8.
+
+Critical config flag
+
+The default dtoverlay=ov9281 fails to bring the sensor's MIPI
+output up on this Pi + kernel combination. Failure signature in
+dmesg is "fail to write MIPI_CTRL00" followed by "stream on
+failed in subdev", and every VIDIOC_QBUF call returns EIO or
+EINVAL. Sensor enumerates cleanly on I2C but no frames flow.
+
+Fix: dtoverlay=ov9281,arducam in /boot/firmware/config.txt.
+
+This is raspberrypi/linux PR #6506 (merged Dec 2024). The
+arducam parameter inserts a 20 ms regulator startup delay and
+30 ms off-on delay to accommodate the slower power-up of the
+Arducam variant of the OV9281. Without it the I2C register
+write to MIPI_CTRL00 races the regulator and the stream never
+starts. The fix is present in any kernel built after Dec 2024.
+
+Reference:
+github.com/raspberrypi/linux/pull/6506
+github.com/raspberrypi/linux/issues/6950
+
+Also confirmed: same overlay parameter is required on the
+Pi 3 B class hardware. Sensor variant is UC-788 Rev.B which
+uses the upstream Pi kernel driver, not the Arducam proprietary
+Rev.A driver path.
+
+Config additions for the camera + CMA
+
+camera_auto_detect=0
+dtoverlay=ov9281,arducam
+dtoverlay=vc4-kms-v3d,cma-256
+
+The cma-256 parameter on the v3d overlay is the right way to
+reserve CMA on this kernel. Do not use cma=NNNM in cmdline.txt,
+it bypasses the device-tree linux,cma node and dma_heap-cma
+fails to bind.
+
+Stream test
+
+rpicam-vid + cvlc MJPEG over WiFi, 1280x800 at 25 fps, quality 90:
+  - Steady 24.99-25.00 fps delivered
+  - SoC temp 63-70 C under load, no thermal throttle
+  - WiFi signal -44 dBm at the bench, 72.2 Mbit/s link rate
+  - Sustained throughput ~19 Mbps
+  - Viewable in VLC at http://<pi-ip>:8080
+
+Bench runtime check
+
+Test workload: rpicam-vid + cvlc MJPEG at 1280x800 25 fps q90 over
+WiFi, identical command line for both cells, power trims applied
+(BT off, ACT LED off, WiFi power-save off).
+
+600 mAh cell (separate, used for runtime characterisation, not the
+build LiPo):
+    Runtime:    47 min 40 s (measurement stopped, cell still running)
+    Start SoC:  ~75 to 80 percent
+    Peak temp:  69.8 C
+    Throttling: none
+    Extrapolated full-charge runtime: ~60 minutes
+
+500 mAh cell (JNX 503030, the build cell in the photos), run 1:
+    Runtime:    18 min 47 s (cell cut off, hard end)
+    Start SoC:  ~75 to 80 percent
+    Peak temp:  87.0 C
+    Throttling: YES, peak above 80 C soft-throttle threshold for
+                most of the run
+    Setup:      Pi on a bare workbench, no thermal contact
+
+500 mAh cell, run 2 (same cell, from full charge):
+    Runtime:    33 min 56 s (cell cut off, hard end)
+    Start SoC:  full charge (battery measured 4.10-4.20 V before
+                connection)
+    Peak temp:  66.6 C
+    Throttling: None
+    Setup:      Pi resting on an iron plate. The plate acted as a
+                passive heatsink with significant thermal mass.
+                Iron conductivity is moderate (~80 W/m K) but the
+                plate spread the heat enough to keep the SoC well
+                below the throttle threshold.
+
+Note on the two 500 mAh runs: most of the temperature delta between
+run 1 and run 2 is the iron plate, not the starting SoC. The thermal
+coupling to a metal surface dominates over the small electrical
+efficiency gain from running near 4.2 V. Production unit will sit
+inside a sealed PLA case, which is a thermal insulator (~0.13 W/m K),
+so the closed-case thermal behaviour will look closer to run 1 than
+run 2 unless thermal management is added.
+
+The 500 mAh result is a thermal-confounded measurement, not a clean
+capacity reading. Pi Zero 2 W on this workload hits the thermal
+ceiling without active cooling. Throttling caps clock to protect
+the SoC but encode work then takes longer per frame, net negative
+on energy efficiency.
+
+Implication for the build
+
+1. The PLA case will trap more heat than the open-bench setup.
+   Production unit needs thermal management or runtime will be
+   shorter still in the closed case.
+
+2. Recommended BOM addition: 10 x 10 mm adhesive aluminium heatsink
+   on the SoC, approximately 0.50 USD landed, drops SoC temp by
+   10 to 15 C under sustained load. Optional 1 mm silicone thermal
+   pad from heatsink top to the inside of the case top, which gives
+   the heat a path out of the enclosure rather than just spreading
+   into trapped air.
+
+3. Recommended battery for production: 600 mAh class cell at
+   minimum to clear the 30 minute runtime expectation with margin.
+   The 500 mAh cell still fits the case cavity and works for short
+   sessions, but the runtime curve is steep once thermal throttle
+   kicks in.
+
+4. Will retest with heatsink installed during Week 3 and fold the
+   thermally-corrected number into the Week 4 report.
+
+Power trims applied for the runtime tests (online, no reboot):
+  - sudo systemctl stop bluetooth ModemManager
+  - sudo rfkill block bluetooth
+  - sudo iw dev wlan0 set power_save off
+  - ACT LED off via /sys/class/leds/ACT
+
+Heartbeat logger ticks every 30 s into /home/pi/battery_log.txt
+so runtime is captured precisely even when the cell cuts off
+hard.
+
+Power trims applied for the runtime tests (online, no reboot):
+  - sudo systemctl stop bluetooth ModemManager
+  - sudo rfkill block bluetooth
+  - sudo iw dev wlan0 set power_save off
+  - ACT LED off via /sys/class/leds/ACT
+
+Heartbeat logger ticks every 30 s into /home/pi/battery_log.txt
+so runtime is captured precisely even when the cell cuts off
+hard.
+
+Open items for Week 3 and 4
+
+1. Re-run the runtime test with the client capture program
+   instead of the bench MJPEG stream. Real CPU load may be
+   different and will shift the runtime number.
+2. Measured camera-to-IMU offset to be captured at full assembly
+   in Week 3.
+3. Pi heating: decide on a small adhesive heatsink or thermal
+   pad to the case wall based on temperatures observed with the
+   capture program.
+4. PSU note for the assembly guide: first-boot and apt-install
+   loads must be on a wall supply. The 500 mAh battery alone
+   can brown out during heavy disk writes and corrupt the rootfs.
+   Battery-only operation is safe for steady-state capture once
+   the SD card is fully configured.
